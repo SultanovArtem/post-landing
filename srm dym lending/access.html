@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дать доступ — POST</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#106859">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=profile1">
+  <script src="js/config.js" defer></script>
+  <script src="js/access.js?v=profile2" defer></script>
+  <script src="js/sectors.js?v=2" defer></script>
+  <script src="js/company-profile.js?v=1" defer></script>
+</head>
+<body class="access-page">
+  <header class="site-header" id="top">
+    <a class="logo" href="index.html" aria-label="POST — на главную">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+      </span>
+      POST
+    </a>
+    <label class="business-sector">Сфера бизнеса
+      <select id="business-sector" aria-label="Сфера бизнеса">
+        <option value="hospitality">Общепит: рестораны, кафе, бары</option>
+        <option value="retail" disabled>Магазины и розница — скоро</option>
+        <option value="beauty" disabled>Красота и уход — скоро</option>
+        <option value="services" disabled>Услуги и сервис — скоро</option>
+        <option value="fitness" disabled>Спорт и фитнес — скоро</option>
+        <option value="hotels" disabled>Гостиницы и отдых — скоро</option>
+        <option value="other" disabled>Другая сфера — скоро</option>
+      </select>
+    </label>
+
+    <span class="owner-controls">
+      <span class="access-owner" id="access-owner" data-owner-name hidden></span>
+      <button type="button" class="access-btn" id="edit-owner" hidden>Редактировать</button>
+    </span>
+    <button type="button" class="btn btn-small login-btn" id="logout">Выйти</button>
+  </header>
+
+  <main class="access-main">
+    <section class="access-guard" id="access-guard" hidden>
+      <h1>Нужно войти в аккаунт</h1>
+      <p>Страница доступна только владельцу аккаунта. Войдите по номеру телефона и паролю на главной странице.</p>
+      <a class="btn" href="index.html">На главную</a>
+    </section>
+
+    <div class="access-layout" id="access-content" hidden>
+      <header class="access-head">
+        <p data-company-name class="plans-eyebrow"></p>
+      <p class="plans-eyebrow">Аккаунт <span id="access-name"></span></p>
+        <h1>Дать доступ</h1>
+        <p class="plans-lead">Аккаунт создаёт и покупает один человек — вы. Остальным сотрудникам доступ выдаёте здесь: укажите имя и придумайте код. Сотрудник сразу появится в списке открывающих смену в CRM.</p>
+      </header>
+
+      <form class="access-form" id="access-form" autocomplete="off" novalidate>
+        <h2>Новый сотрудник</h2>
+        <label>Имя сотрудника
+          <input name="name" type="text" autocomplete="off" placeholder="Например, Артём" maxlength="40" required>
+        </label>
+        <fieldset class="role-pick">
+          <legend>Должность</legend>
+          <label class="role-option">
+            <input type="radio" name="role" value="admin" checked>
+            <span class="role-card">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 4.5 3.2 8.2 8 10 4.8-1.8 8-5.5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              <strong>Администратор</strong>
+              <small>Полный доступ: пробитие заказов, стоп-лист, отчёты</small>
+            </span>
+          </label>
+          <label class="role-option">
+            <input type="radio" name="role" value="manager">
+            <span class="role-card">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V5h6v2M4 12h16"/></svg>
+              <strong>Управляющий</strong>
+              <small>Управляет заведением и сменой, видит все отчёты</small>
+            </span>
+          </label>
+        </fieldset>
+        <label>Код для входа (пароль)
+          <span class="password-field">
+            <input name="code" type="text" inputmode="numeric" autocomplete="off" placeholder="4–8 цифр" required>
+            <button type="button" class="password-toggle" id="code-toggle" aria-pressed="false" aria-label="Показать код">Показать</button>
+          </span>
+        </label>
+        <button type="submit" class="btn" id="access-submit">Дать доступ</button>
+        <p class="form-status" id="access-status" role="status"></p>
+      </form>
+
+      <section class="access-list-box" aria-labelledby="access-list-title">
+        <h2 id="access-list-title">Кому выдан доступ <span class="access-count" id="access-count">0</span></h2>
+        <p class="access-empty" id="access-empty">Пока никого. Добавьте первого сотрудника.</p>
+        <ul class="access-list" id="access-list"></ul>
+        <a class="btn access-crm" id="access-crm" href="#">Открыть CRM</a>
+      </section>
+    </div>
+  </main>
+  <dialog id="owner-editor" aria-labelledby="owner-editor-title">
+    <form class="checkout" id="owner-editor-form">
+      <h2 id="owner-editor-title">Данные компании</h2>
+      <label>Имя владельца <input name="ownerName" type="text" maxlength="120" autocomplete="name" required></label>
+      <label>Название компании <input name="companyName" type="text" maxlength="120" autocomplete="organization" required></label>
+      <p id="owner-editor-status" role="status"></p>
+      <button type="submit" class="btn">Сохранить изменения</button>
+      <button type="button" class="access-btn" id="owner-editor-cancel">Отмена</button>
+    </form>
+  </dialog>
+</body>
+</html>
