@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POST — CRM для ресторанов, кафе и баров</title>
+  <meta name="description" content="CRM POST для общепита: ресторанов, кафе, баров, кофеен и кальянных. Столы, заказы, касса, склад и отчёты владельца. Демо без регистрации, тарифы от 10 000 ₸ в месяц.">
+  <meta name="theme-color" content="#106859">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=sell8">
+  <script src="js/config.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/main.js?v=sell1" defer></script>
+  <script src="js/extras.js?v=1" defer></script>
+  <script src="js/sectors.js?v=2" defer></script>
+  <script src="js/company-profile.js?v=1" defer></script>
+  <script src="js/sell.js?v=4" defer></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <a class="logo" href="#top" aria-label="POST — на главную">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+      </span>
+      POST
+    </a>
+    <label class="business-sector">Сфера бизнеса
+      <select id="business-sector" aria-label="Сфера бизнеса">
+        <option value="hospitality">Общепит: рестораны, кафе, бары</option>
+        <option value="retail" disabled>Магазины и розница — скоро</option>
+        <option value="beauty" disabled>Красота и уход — скоро</option>
+        <option value="services" disabled>Услуги и сервис — скоро</option>
+        <option value="fitness" disabled>Спорт и фитнес — скоро</option>
+        <option value="hotels" disabled>Гостиницы и отдых — скоро</option>
+        <option value="other" disabled>Другая сфера — скоро</option>
+      </select>
+    </label>
+
+    <nav class="site-nav" id="site-nav" aria-label="Разделы сайта">
+      <a href="#features">Возможности</a>
+      <a href="#how">Подключение</a>
+      <a href="#price">Тарифы</a>
+      <a href="#reviews" id="nav-reviews" hidden>Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <button type="button" class="btn btn-small login-btn" id="login-open">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+      <span id="login-open-label">Войти в аккаунт</span>
+    </button>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="landing-hero hero-dark">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>CRM POST для ресторанов, кафе и баров</p>
+          <h1>Каждый стол, счёт и продукт на складе — <span class="hl">под контролем.</span></h1>
+          <p class="hero-lead">POST показывает, что происходит в зале прямо сейчас: какие столы открыты, кто что пробил, сколько заработала смена и что пора докупить. Без тетрадок и пересчётов в конце ночи.</p>
+          <!-- Кнопки первого экрана: «Смотреть демо» открывает CRM с готовыми тестовыми данными (ссылка собирается в extras.js из SITE_CONFIG.crmUrl). -->
+          <div class="landing-actions">
+            <a class="btn btn-bright btn-lg" href="/?demo=1" data-demo>Открыть демо бесплатно</a>
+            <a class="btn btn-glass btn-lg" href="#price">Тарифы от 10 000 ₸/мес</a>
+          </div>
+          <ul class="hero-trust">
+            <li>Демо с готовыми данными — сразу, без заявки</li>
+            <li>Работает в браузере на планшете и телефоне</li>
+            <li>Поможем настроить меню, столы и команду</li>
+          </ul>
+          <p class="hero-formats" aria-label="Форматы заведений"><span>Рестораны</span><span>Кафе</span><span>Бары</span><span>Кофейни</span><span>Фастфуд</span><span>Лаунж и кальянные</span></p>
+        </div>
+
+        <div class="mock-wrap" aria-label="Пример экрана CRM POST" role="img">
+          <div class="mock">
+            <div class="mock-bar">
+              <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Смена открыта · Основной зал</span>
+              <span class="mock-live">● онлайн</span>
+            </div>
+            <div class="mock-kpis">
+              <div><span>Выручка смены</span><strong data-count="486500">486 500 ₸</strong></div>
+              <div><span>Средний чек</span><strong>12 800 ₸</strong></div>
+              <div><span>Столов открыто</span><strong>7 / 12</strong></div>
+            </div>
+            <div class="mock-tables">
+              <div class="t is-open"><b>1</b><span>18 400 ₸</span></div>
+              <div class="t is-open is-alert"><b>2</b><span class="coal">Новый заказ</span></div>
+              <div class="t"><b>3</b><span>свободен</span></div>
+              <div class="t is-open"><b>4</b><span>9 200 ₸</span></div>
+              <div class="t is-vip is-open"><b>VIP</b><span>42 000 ₸</span></div>
+              <div class="t is-open"><b>6</b><span>15 600 ₸</span></div>
+              <div class="t is-booked"><b>7</b><span>бронь 22:00</span></div>
+              <div class="t is-open"><b>8</b><span>6 900 ₸</span></div>
+            </div>
+            <div class="mock-staff">
+              <div><span class="av">А</span><span class="nm">Арман · бармен</span><em style="--w:82%"></em><small>82% плана</small></div>
+              <div><span class="av av2">Д</span><span class="nm">Дана · официант</span><em style="--w:64%"></em><small>64% плана</small></div>
+            </div>
+          </div>
+          <div class="mock-toast toast-1"><b>Склад</b>Сливки 33% заканчиваются — докупить 2 л</div>
+          <div class="mock-toast toast-2"><b>Касса</b>Стол 4 закрыт · карта + чаевые</div>
+          <p class="mock-caption">Пример экрана с тестовыми данными</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip" aria-label="Коротко о POST">
+      <div class="container strip-row">
+        <div><strong>3</strong><span>тарифа под размер заведения</span></div>
+        <div><strong>4</strong><span>роли: владелец, админ, касса, зал</span></div>
+        <div><strong>1</strong><span>окно для зала, кассы и склада</span></div>
+        <div><strong>0</strong><span>тетрадок и бумажных чеков</span></div>
+      </div>
+    </section>
+
+    <section class="section pains" id="pains" aria-labelledby="pains-title">
+      <div class="container">
+        <p class="eyebrow">Знакомо?</p>
+        <h2 id="pains-title">На чём заведение теряет деньги каждую смену</h2>
+        <p class="section-lead">Мелкие потери не видны в моменте, но за месяц складываются в серьёзную сумму. POST закрывает каждую из них.</p>
+        <div class="pain-grid">
+          <article class="reveal"><p class="pain">«Позицию принесли, но не пробили»</p><p class="fix">Заказ живёт в карточке стола, у каждой позиции есть автор. Ничего не теряется между залом и кассой.</p></article>
+          <article class="reveal"><p class="pain">«Бронь перепутали — гостей некуда посадить»</p><p class="fix">Схема зала показывает свободные и занятые столы, а бронь и график смен ведутся в одном календаре.</p></article>
+          <article class="reveal"><p class="pain">«Касса не сходится в конце смены»</p><p class="fix">Наличные, карта и чаевые учитываются отдельно, кассир подтверждает каждую оплату.</p></article>
+          <article class="reveal"><p class="pain">«Продукты уходят непонятно куда»</p><p class="fix">Списание по калькуляции и ревизия показывают расхождения, а система подсказывает, что докупить.</p></article>
+          <article class="reveal"><p class="pain">«Не видно, кто реально продаёт»</p><p class="fix">Личные коды, продажи по сотрудникам и план продаж с прогрессом для каждого.</p></article>
+          <article class="reveal"><p class="pain">«Итоги узнаю только утром»</p><p class="fix">Выручка смены в реальном времени и дашборд владельца — с телефона, откуда угодно.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <p class="eyebrow">Возможности</p><h2 id="features-title">Всё, из чего складывается рабочая смена — в одной системе</h2>
+        <p class="section-lead">Каждый этап работы связан с конкретным столиком, сотрудником или счётом. Администратор видит происходящее в зале, а команда работает в своих разделах.</p>
+        <div class="feature-grid reveal-group">
+          <article><span class="feature-index">01 / Зал</span><h3>Столики и посадка</h3><p>Основной зал и VIP, свободные и открытые столики. Заказы остаются в карточке стола, поэтому их можно проверить и дополнить.</p></article>
+          <article><span class="feature-index">02 / Заказы</span><h3>Меню по категориям</h3><p>Кухня, бар, десерты, кальяны и дополнительные товары — любые категории под ваш формат. Позиции, количество и цены собраны в одном заказе с понятной итоговой суммой.</p></article>
+          <article><span class="feature-index">03 / Команда</span><h3>Роли и личные коды</h3><p>Официанты, бармены, мастера, администратор и касса получают свои рабочие разделы. Личный код помогает определить автора пробитых позиций.</p></article>
+          <article><span class="feature-index">04 / Расчёт</span><h3>Счета и закрытие</h3><p>Просмотр состава счёта, отметка печати и проверка оплаты кассиром. Завершённые операции формируют историю продаж.</p></article>
+          <article><span class="feature-index">05 / Контроль</span><h3>Задачи сотрудникам</h3><p>Администратор назначает позиции и плановое количество продаж. В карточках виден прогресс, а выполненные задачи доступны отдельно.</p></article>
+          <article><span class="feature-index">06 / Итоги</span><h3>Продажи за смену</h3><p>Количество проданных позиций и выручка за выбранную дату. Разделение категорий помогает оценивать работу кухни, бара и каждого направления.</p></article>
+          <article><span class="feature-index">07 / Оплата</span><h3>Разделение счёта и чаевые</h3><p>Каждый гость оплачивает свои позиции, оплата делится на наличные и карту, чаевые учитываются отдельно и не смешиваются с кассой.</p></article>
+          <article><span class="feature-index">08 / Склад</span><h3>Ревизия и закупка</h3><p>Продукты списываются по техкартам и калькуляции, остаток переходит со дня на день, а система подсвечивает, что скоро закончится и сколько докупить.</p></article>
+          <article><span class="feature-index">09 / Аналитика</span><h3>Дашборд владельца</h3><p>Выручка, средний чек, загрузка по часам и дням недели, сравнение периодов, себестоимость и маржа по каждой позиции меню.</p></article>
+          <article><span class="feature-index">10 / Зал</span><h3>Таймеры и бронь</h3><p>Бронь столов и график смен — в одном календаре. Для кальянного направления есть таймер с напоминанием менять уголь.</p></article>
+          <article><span class="feature-index">11 / Устройства</span><h3>Планшет и телефон</h3><p>CRM ставится как приложение, есть ночная тема и режим крупных кнопок для работы пальцем.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container"><p class="eyebrow">Для кого</p><h2>У каждого сотрудника — своя задача</h2>
+        <div class="role-grid"><article><h3>Владельцу</h3><p>Понимать структуру продаж и видеть, как организована работа команды.</p></article><article><h3>Администратору</h3><p>Открывать смены, вести меню, назначать задачи и управлять доступами.</p></article><article><h3>Команде зала и бара</h3><p>Официанты, бармены и мастера принимают заказы по столикам и работают с позициями своего направления.</p></article></div>
+      </div>
+    </section>
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <h2 id="how-title">Как подключиться</h2>
+        <ol class="steps">
+          <li class="step"><span class="step-num">1</span><h3>Выберите тариф</h3><p>Сравните возможности и нажмите «Подключить» у подходящего тарифа.</p></li>
+          <li class="step"><span class="step-num">2</span><h3>Оформите</h3><p>Оставьте имя и телефон в короткой форме — это займёт минуту.</p></li>
+          <li class="step"><span class="step-num">3</span><h3>Начните работать</h3><p>Мы свяжемся, подключим CRM и поможем настроить зал и команду.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="demo-band" aria-labelledby="demo-title">
+      <div class="container demo-row">
+        <div>
+          <p class="eyebrow">Без звонков и заявок</p>
+          <h2 id="demo-title">Не верьте на слово — покликайте сами</h2>
+          <p>В демо уже есть готовое заведение: меню, склад, смены, брони и график. Откройте стол, пробейте заказ, закройте счёт и посмотрите отчёт владельца.</p>
+        </div>
+        <a class="btn btn-bright btn-lg" href="/?demo=1" data-demo>Открыть демо</a>
+      </div>
+    </section>
+
+    <section class="section" id="calc" aria-labelledby="calc-title">
+      <div class="container calc">
+        <div class="calc-copy">
+          <p class="eyebrow">Калькулятор</p>
+          <h2 id="calc-title">Посчитайте, сколько стоят потери без учёта</h2>
+          <p class="section-lead">Подставьте цифры своего заведения. Процент потерь — ваша оценка: непробитые позиции, перерасход продуктов, ошибки со сдачей.</p>
+        </div>
+        <form class="calc-box" id="calc-form" onsubmit="return false">
+          <label>Средний чек, ₸ <input type="number" name="check" value="10000" min="0" step="500" inputmode="numeric"></label>
+          <label>Чеков за день <input type="number" name="count" value="40" min="0" step="1" inputmode="numeric"></label>
+          <label>Рабочих дней в месяц <input type="number" name="days" value="30" min="1" max="31" step="1" inputmode="numeric"></label>
+          <label>Потери: <output id="calc-pct-out">2%</output> выручки <input type="range" name="pct" min="0.5" max="10" step="0.5" value="2"></label>
+          <div class="calc-result" aria-live="polite">
+            <div><span>Выручка в месяц</span><strong id="calc-revenue">—</strong></div>
+            <div class="is-loss"><span>Уходит впустую</span><strong id="calc-loss">—</strong></div>
+            <p id="calc-verdict"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="price" aria-labelledby="price-title">
+      <div class="container">
+        <header class="plans-head">
+          <p class="plans-eyebrow">Тарифы CRM POST</p>
+          <h2 id="price-title">Дешевле, чем одна потерянная смена</h2>
+          <p class="plans-lead">Три тарифа — от базовой работы со столиками до полного учёта склада и зарплат. Заявка занимает минуту, дальше мы свяжемся и всё настроим.</p>
+        </header>
+        <div class="chips" id="chips" role="group" aria-label="Категории" hidden></div>
+        <ul class="products" id="products"></ul>
+        <!-- СРАВНЕНИЕ ТАРИФОВ: что входит в каждый тариф. Строки правятся здесь же; ✓ — входит, — не входит. -->
+        <div class="compare" id="compare">
+          <h3>Что входит в каждый тариф</h3>
+          <div class="compare-scroll">
+            <table>
+              <thead><tr><th scope="col">Возможность</th><th scope="col">Старт</th><th scope="col" class="is-featured">Бизнес</th><th scope="col">Про</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Столики, посадка, заказы, печать счёта</th><td>✓</td><td class="is-featured">✓</td><td>✓</td></tr>
+                <tr><th scope="row">Меню по категориям, таймер кальяна</th><td>✓</td><td class="is-featured">✓</td><td>✓</td></tr>
+                <tr><th scope="row">Установка как приложение, ночная тема, режим планшета</th><td>✓</td><td class="is-featured">✓</td><td>✓</td></tr>
+                <tr><th scope="row">Личные коды сотрудников и личные продажи</th><td>—</td><td class="is-featured">✓</td><td>✓</td></tr>
+                <tr><th scope="row">Касса: закрытие счетов, скидки</th><td>—</td><td class="is-featured">✓</td><td>✓</td></tr>
+                <tr><th scope="row">Разделение счёта, наличные + карта, чаевые</th><td>—</td><td class="is-featured">✓</td><td>✓</td></tr>
+                <tr><th scope="row">Задачи с планом продаж</th><td>—</td><td class="is-featured">✓</td><td>✓</td></tr>
+                <tr><th scope="row">Бронь столов и график смен</th><td>—</td><td class="is-featured">✓</td><td>✓</td></tr>
+                <tr><th scope="row">Дашборд владельца и отчёты, история чеков</th><td>—</td><td class="is-featured">—</td><td>✓</td></tr>
+                <tr><th scope="row">Себестоимость и маржа по позициям</th><td>—</td><td class="is-featured">—</td><td>✓</td></tr>
+                <tr><th scope="row">Ревизия, закупка и алерты по складу</th><td>—</td><td class="is-featured">—</td><td>✓</td></tr>
+                <tr><th scope="row">Расчёт зарплаты мастеров</th><td>—</td><td class="is-featured">—</td><td>✓</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Состав тарифов можно уточнить при подключении. Хотите сначала посмотреть? <a href="/?demo=1" data-demo>Откройте демо</a> с готовыми данными.</p>
+        </div>
+      </div>
+    </section>
+    <!-- ОТЗЫВЫ: секция появляется, только когда в js/config.js заполнен список reviews (настоящие отзывы клиентов). Рисует extras.js. -->
+    <section class="section" id="reviews" aria-labelledby="reviews-title" hidden>
+      <div class="container"><p class="eyebrow">Отзывы</p><h2 id="reviews-title">Что говорят заведения</h2><div class="review-grid" id="review-grid"></div></div>
+    </section>
+    <!-- КОНТАКТЫ: адрес, телефон, WhatsApp, Instagram, часы — всё берётся из js/config.js, пустые поля не показываются. Рисует extras.js. -->
+    <section class="section section-alt" id="contacts" aria-labelledby="contacts-title">
+      <div class="container"><p class="eyebrow">Контакты</p><h2 id="contacts-title">Свяжитесь с нами</h2><div class="contact-grid" id="contact-grid"></div></div>
+    </section>
+    <section class="section" id="faq">
+      <div class="container"><p class="eyebrow">Вопросы и ответы</p><h2>Перед подключением</h2>
+        <div class="faq-list">
+          <details><summary>Что происходит после отправки заявки?</summary><p>Вы создаёте аккаунт с именем, телефоном и выбранным тарифом. Затем на странице профиля можно добавить сотрудников и задать им доступ. Порядок запуска согласовывается при подключении.</p></details>
+          <details><summary>Можно ли разделить кухню, бар и другие направления?</summary><p>Да. Меню разделено на категории, а доступные позиции зависят от рабочей роли сотрудника. Это позволяет организовать отдельные направления в одном заведении.</p></details>
+          <details><summary>Как выдаются доступы сотрудникам?</summary><p>После регистрации откройте профиль и добавьте сотрудников. Для каждого задаются имя, роль и личный код. Состав команды можно редактировать.</p></details>
+          <details><summary>Как оплачивается тариф?</summary><p>Цены указаны за месяц. Отправка заявки запускает подключение. Способ оплаты и реквизиты согласовываются отдельно.</p></details>
+          <details><summary>Как проходят настройка и поддержка?</summary><p>При подключении нужно подготовить меню, цены, схему столиков и список сотрудников. Вопросы по настройке описывайте с названием раздела и примером действия. Объём сопровождения согласовывается при подключении.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="final-cta">
+      <div class="container final-row">
+        <p class="eyebrow">Следующая смена может пройти иначе</p>
+        <h2>Наведите порядок в зале уже на этой неделе</h2>
+        <p>Откройте демо и посмотрите сами или сразу выберите тариф — мы свяжемся и поможем запустить CRM.</p>
+        <div class="cta-actions"><a class="btn btn-bright btn-lg" href="#price">Выбрать тариф</a><a class="btn btn-glass btn-lg" href="/?demo=1" data-demo>Смотреть демо</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© <span id="year"></span> POST</span>
+      <a href="#faq">Вопросы и ответы</a><a href="#contacts">Контакты</a><a href="#top">Наверх</a>
+    </div>
+  </footer>
+
+
+
+  <div class="profile-bar" id="profile-bar" role="status" hidden>
+    <span class="profile-bar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span>
+    <p><strong id="profile-bar-title">Вы вошли в аккаунт</strong><span>Дайте доступ сотрудникам.</span></p>
+    <a class="btn profile-bar-link" id="profile-link" href="access.html">Войти в профиль</a>
+    <button type="button" class="profile-bar-close" id="profile-bar-close" aria-label="Скрыть">×</button>
+  </div>
+
+  <dialog id="login" aria-labelledby="login-title">
+    <div class="cart">
+      <header class="cart-head">
+        <h2 id="login-title">Вход в аккаунт</h2>
+        <button type="button" class="cart-close" id="login-close" aria-label="Закрыть">×</button>
+      </header>
+      <form class="checkout" id="login-form" autocomplete="off" novalidate>
+        <label>Номер телефона <input name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="+7 700 000 00 00" required></label>
+        <label>Пароль
+          <span class="password-field">
+            <input name="password" type="password" autocomplete="off" required>
+            <button type="button" class="password-toggle" id="login-password-toggle" aria-label="Показать пароль" aria-pressed="false">Показать</button>
+          </span>
+        </label>
+        <button type="submit" class="btn" id="login-submit">Войти</button>
+        <p class="form-status" id="login-status" role="status"></p>
+        <p class="login-hint">Нет аккаунта? <a href="#price" id="login-to-plans">Выберите тариф</a> и оставьте заявку — аккаунт создастся с вашим номером и паролем.</p>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="order" aria-labelledby="order-title">
+    <div class="cart">
+      <header class="cart-head">
+        <h2 id="order-title">Подключение тарифа</h2>
+        <button type="button" class="cart-close" id="order-close" aria-label="Закрыть">×</button>
+      </header>
+      <div class="order-plan">
+        <div>
+          <span>Выбранный тариф</span>
+          <strong id="order-plan-name"></strong>
+        </div>
+        <p class="order-plan-price"><strong id="order-plan-price"></strong><span id="order-plan-period"></span></p>
+      </div>
+      <form class="checkout" id="checkout" autocomplete="off" novalidate>
+        <label>Название бизнеса <input name="venue" type="text" autocomplete="organization" maxlength="120" placeholder="Например, Lounge Garden" required></label>
+        <label>ФИО <input name="name" type="text" autocomplete="off" placeholder="Фамилия Имя Отчество" required></label>
+        <label>Номер телефона <input name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="+7 700 000 00 00" required></label>
+        <label>Пароль
+          <span class="password-field">
+            <input name="password" type="password" autocomplete="off" minlength="6" placeholder="Не короче 6 символов" required>
+            <button type="button" class="password-toggle" id="password-toggle" aria-label="Показать пароль" aria-pressed="false">Показать</button>
+          </span>
+        </label>
+        <button type="submit" class="btn" id="checkout-submit">Отправить заявку</button>
+        <p class="form-status" id="checkout-status" role="status"></p>
+      </form>
+    </div>
+  </dialog>
+  <div class="sticky-cta" id="sticky-cta" hidden>
+    <a class="btn btn-outline" href="/?demo=1" data-demo>Демо</a>
+    <a class="btn" href="#price">Выбрать тариф</a>
+  </div>
+</body>
+</html>
